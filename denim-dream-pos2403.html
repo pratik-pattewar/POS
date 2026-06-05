@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denim Dream Outlet — POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1a2744; --navy-light:#223060; --orange:#e07b20; --orange-hover:#c96d18;
+  --green:#2d7d46; --green-light:#e8f5ee; --red:#c53030; --red-light:#fff5f5;
+  --yellow:#d69e2e; --yellow-light:#fffbeb;
+  --text-dark:#1a2744; --text-mid:#4a5568; --border:#dde3f0;
+  --shadow:0 4px 24px rgba(26,39,68,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background:var(--navy);min-height:100vh;padding:20px;}
+
+/* LOGIN */
+.login-screen{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:9999;background-image:repeating-linear-gradient(135deg,transparent,transparent 60px,rgba(255,255,255,0.015) 60px,rgba(255,255,255,0.015) 120px);}
+.login-screen.hidden{display:none;}
+.login-box{background:#fff;border-radius:20px;padding:46px 44px 38px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,0.4);animation:loginFadeIn .4s ease;}
+@keyframes loginFadeIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.login-top{text-align:center;margin-bottom:30px;}
+.login-logo{width:64px;height:64px;background:var(--navy);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;margin-bottom:12px;box-shadow:0 8px 24px rgba(26,39,68,0.25);}
+.login-brand{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:2.5px;text-transform:uppercase;display:block;}
+.login-tagline{font-size:13px;color:#888;margin-top:4px;}
+.login-divider{height:3px;background:linear-gradient(90deg,var(--orange),var(--navy));border-radius:3px;margin-bottom:26px;}
+.user-pills{display:flex;gap:10px;margin-bottom:20px;}
+.user-pill{flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;background:#fafbff;cursor:pointer;text-align:center;transition:all .2s;}
+.user-pill:hover{border-color:var(--navy);background:#f0f4ff;}
+.user-pill.active{border-color:var(--orange);background:#fff5eb;}
+.pill-icon{font-size:22px;display:block;margin-bottom:4px;}
+.pill-label{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:7px;}
+.login-input{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:10px;font-family:'Barlow',sans-serif;font-size:15px;color:var(--text-dark);background:#fafbff;outline:none;transition:border-color .2s,box-shadow .2s;margin-bottom:16px;}
+.login-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(224,123,32,.12);background:#fff;}
+.login-input.error{border-color:#e53e3e;box-shadow:0 0 0 3px rgba(229,62,62,.12);}
+.login-error{color:#e53e3e;font-size:13px;font-weight:600;margin-bottom:14px;display:none;text-align:center;}
+.login-error.show{display:block;}
+.btn-login{width:100%;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:15px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s;}
+.btn-login:hover{background:var(--navy-light);}
+.btn-login:active{transform:scale(.98);}
+.login-hint{text-align:center;margin-top:18px;font-size:12px;color:#aaa;}
+.login-hint b{color:var(--text-mid);}
+
+/* HEADER */
+.header{background:#fff;border-radius:14px;padding:16px 24px;display:flex;align-items:center;gap:14px;margin-bottom:18px;border-bottom:4px solid var(--orange);box-shadow:var(--shadow);}
+.logo-box{width:50px;height:50px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;}
+.brand-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:2px;text-transform:uppercase;}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.date-badge{font-size:13px;color:var(--text-mid);font-weight:600;}
+.inv-num{background:var(--navy);color:#fff;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;}
+.user-badge{display:flex;align-items:center;gap:7px;background:#f0f4ff;border-radius:20px;padding:5px 14px 5px 8px;}
+.badge-icon{font-size:16px;}.badge-label{font-size:13px;font-weight:700;color:var(--navy);}
+.btn-logout{background:none;border:2px solid var(--border);border-radius:8px;padding:6px 13px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:#e53e3e;cursor:pointer;transition:all .2s;}
+.btn-logout:hover{background:#e53e3e;color:#fff;border-color:#e53e3e;}
+
+/* TABS */
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.tab-btn{padding:10px 22px;border:none;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);transition:all .2s;}
+.tab-btn:hover{background:rgba(255,255,255,.2);color:#fff;}
+.tab-btn.active{background:#fff;color:var(--navy);box-shadow:var(--shadow);}
+.tab-badge{display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;margin-left:5px;vertical-align:middle;}
+.tab-page{display:none;}.tab-page.active{display:block;}
+
+/* CARD */
+.card{background:#fff;border-radius:14px;padding:26px;box-shadow:var(--shadow);}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:2px;text-transform:uppercase;padding-bottom:12px;border-bottom:2px solid var(--border);margin-bottom:18px;}
+
+/* POS */
+.pos-layout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.form-group input{width:100%;padding:11px 13px;border:2px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:15px;color:var(--text-dark);background:#fafbff;outline:none;transition:border-color .2s;}
+.form-group input:focus{border-color:var(--orange);background:#fff;}
+.product-row{display:grid;grid-template-columns:2.2fr 1.1fr .9fr .9fr auto;gap:9px;align-items:end;margin-bottom:14px;}
+.field-label{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+select,.num-input{width:100%;padding:11px 11px;border:2px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text-dark);background:#fafbff;outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none;cursor:pointer;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a2744' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;}
+select:focus,.num-input:focus{border-color:var(--orange);}
+.btn-add{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:12px 18px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s,transform .1s;white-space:nowrap;}
+.btn-add:hover{background:var(--orange-hover);}.btn-add:active{transform:scale(.97);}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;margin-top:8px;border-radius:10px;overflow:hidden;}
+.data-table thead tr{background:var(--navy);color:#fff;}
+.data-table thead th{padding:11px 13px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-align:left;}
+.data-table tbody tr{border-bottom:1px solid var(--border);transition:background .15s;}
+.data-table tbody tr:hover{background:#f5f7ff;}
+.data-table td{padding:10px 13px;font-size:14px;color:var(--text-dark);vertical-align:middle;}
+.data-table td:last-child,.data-table th:last-child{text-align:center;}
+.empty-cell{text-align:center!important;color:#aab0c0;padding:22px!important;font-style:italic;font-size:14px;}
+.btn-remove{background:none;border:2px solid #e53e3e;color:#e53e3e;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:14px;font-weight:700;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;}
+.btn-remove:hover{background:#e53e3e;color:#fff;}
+.stock-hint{font-size:11px;color:var(--text-mid);margin-top:3px;}
+.stock-hint.low{color:var(--yellow);font-weight:700;}
+.stock-hint.out{color:var(--red);font-weight:700;}
+
+/* SUMMARY */
+.summary-card{position:sticky;top:18px;}
+.sum-line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:15px;color:var(--text-mid);border-bottom:1px solid var(--border);}
+.sum-val{font-weight:600;color:var(--text-dark);}
+.extra-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
+.extra-inp{width:88px;padding:8px 9px;border:2px solid var(--border);border-radius:6px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text-dark);background:#fafbff;outline:none;text-align:right;}
+.extra-inp:focus{border-color:var(--orange);}
+.btn-apply{background:var(--navy);color:#fff;border:none;border-radius:6px;padding:8px 12px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s;}
+.btn-apply:hover{background:var(--navy-light);}
+.grand-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;border-top:3px solid var(--navy);margin-top:4px;}
+.grand-lbl{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:1px;text-transform:uppercase;}
+.grand-val{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--navy);}
+.btn-generate{width:100%;margin-top:14px;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:15px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s;}
+.btn-generate:hover{background:var(--navy-light);}
+.btn-clear{width:100%;margin-top:9px;background:none;color:#e53e3e;border:2px solid #e53e3e;border-radius:10px;padding:11px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-clear:hover{background:#e53e3e;color:#fff;}
+.item-badge{display:inline-block;background:var(--orange);color:#fff;border-radius:12px;padding:1px 9px;font-size:12px;font-weight:700;margin-left:7px;vertical-align:middle;}
+
+/* PAYMENT METHOD */
+.payment-section{padding:10px 0;border-bottom:1px solid var(--border);}
+.payment-label{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px;}
+.pay-methods{display:flex;gap:8px;}
+.pay-btn{flex:1;padding:8px 6px;border:2px solid var(--border);border-radius:8px;background:#fafbff;cursor:pointer;text-align:center;transition:all .2s;font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;color:var(--text-mid);letter-spacing:.5px;}
+.pay-btn:hover{border-color:var(--navy);color:var(--navy);}
+.pay-btn.selected{border-color:var(--orange);background:#fff5eb;color:var(--orange);}
+.pay-icon{display:block;font-size:18px;margin-bottom:3px;}
+
+/* STOCK LAYOUT */
+.stock-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.stock-full{margin-bottom:18px;}
+.stock-add-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;}
+.stock-send-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:14px;}
+.btn-green{background:var(--green);color:#fff;border:none;border-radius:8px;padding:12px 18px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s,transform .1s;white-space:nowrap;}
+.btn-green:hover{background:#246038;}.btn-green:active{transform:scale(.97);}
+.btn-send-y{background:var(--yellow);color:#fff;border:none;border-radius:8px;padding:12px 18px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.btn-send-y:hover{background:#b7851a;}
+.send-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#fff8f0;border:1px solid #f5d8b0;border-radius:8px;margin-bottom:8px;}
+.send-item-name{font-weight:600;font-size:14px;color:var(--navy);}
+.send-item-size{font-size:13px;color:var(--text-mid);}
+.send-item-qty{font-size:14px;font-weight:700;color:var(--orange);}
+.badge{display:inline-block;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.5px;}
+.badge-pending{background:var(--yellow-light);color:var(--yellow);}
+.badge-received{background:var(--green-light);color:var(--green);}
+.transfer-card{border:2px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+.transfer-card-header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f8f9ff;border-bottom:1px solid var(--border);}
+.transfer-id{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--navy);letter-spacing:1px;}
+.transfer-time{font-size:12px;color:var(--text-mid);margin-left:auto;}
+.transfer-card-body{padding:12px 16px;}
+.transfer-item-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.transfer-item-row:last-child{border-bottom:none;}
+.transfer-item-name{font-weight:600;color:var(--navy);}
+.transfer-item-meta{color:var(--text-mid);font-size:13px;margin-left:8px;}
+.transfer-item-qty{font-weight:700;color:var(--orange);}
+.transfer-card-footer{padding:12px 16px;background:#f8f9ff;border-top:1px solid var(--border);display:flex;justify-content:flex-end;}
+.btn-receive{background:var(--green);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s;}
+.btn-receive:hover{background:#246038;}
+.qty-ok{color:var(--green);font-weight:700;}.qty-low{color:var(--yellow);font-weight:700;}.qty-zero{color:var(--red);font-weight:700;}
+.info-box{background:#f0f4ff;border-radius:10px;padding:13px 16px;margin-bottom:16px;font-size:14px;color:var(--text-mid);border-left:4px solid var(--navy);}
+.info-box strong{color:var(--navy);}
+
+/* INVOICES TAB */
+.inv-search-bar{display:flex;gap:10px;margin-bottom:16px;}
+.inv-search-input{flex:1;padding:11px 14px;border:2px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text-dark);background:#fafbff;outline:none;transition:border-color .2s;}
+.inv-search-input:focus{border-color:var(--orange);}
+.inv-filter-select{padding:11px 14px;border:2px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text-dark);background:#fafbff;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a2744' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px;}
+.inv-card{border:2px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s;}
+.inv-card:hover{border-color:var(--orange);box-shadow:0 4px 16px rgba(224,123,32,.15);}
+.inv-card-header{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#f8f9ff;border-bottom:1px solid var(--border);}
+.inv-num-big{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--navy);letter-spacing:1px;}
+.inv-card-meta{font-size:13px;color:var(--text-mid);}
+.inv-card-amount{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy);}
+.pay-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#f0f4ff;color:var(--navy);margin-left:8px;}
+.inv-card-body{padding:12px 18px;display:flex;gap:20px;flex-wrap:wrap;}
+.inv-card-stat{font-size:13px;color:var(--text-mid);}
+.inv-card-stat strong{color:var(--navy);}
+.btn-view-inv{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:background .2s;margin-left:auto;}
+.btn-view-inv:hover{background:var(--navy-light);}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,39,68,.7);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:34px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:slideUp .25s ease;max-height:90vh;overflow-y:auto;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+.modal-logo{width:40px;height:40px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;}
+.modal-brand{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:2px;}
+.modal-inv-no{margin-left:auto;font-size:12px;color:var(--text-mid);font-weight:600;}
+.modal-customer{font-size:14px;color:var(--text-mid);margin-bottom:18px;}
+.modal-pay-badge{display:inline-flex;align-items:center;gap:5px;background:#f0f4ff;border-radius:6px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;}
+.modal-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13px;}
+.modal-table th{background:var(--navy);color:#fff;padding:8px 9px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;}
+.modal-table td{padding:8px 9px;border-bottom:1px solid var(--border);color:var(--text-dark);}
+.modal-totals{background:#f5f7ff;border-radius:8px;padding:13px 15px;margin-bottom:18px;font-size:14px;}
+.modal-total-line{display:flex;justify-content:space-between;padding:4px 0;color:var(--text-mid);}
+.modal-grand{display:flex;justify-content:space-between;padding-top:10px;margin-top:8px;border-top:2px solid var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy);}
+.modal-actions{display:flex;gap:10px;}
+.btn-print{flex:1;background:var(--orange);color:#fff;border:none;border-radius:8px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:background .2s;}
+.btn-print:hover{background:var(--orange-hover);}
+.btn-close-modal{flex:1;background:none;color:var(--navy);border:2px solid var(--navy);border-radius:8px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .2s;}
+.btn-close-modal:hover{background:var(--navy);color:#fff;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--navy);color:#fff;padding:13px 20px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:all .3s;z-index:2000;border-left:4px solid var(--orange);}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px 20px;color:#aab0c0;}
+.empty-state .empty-icon{font-size:48px;display:block;margin-bottom:12px;}
+.empty-state p{font-size:15px;font-style:italic;}
+
+@media(max-width:900px){
+  .pos-layout,.stock-layout{grid-template-columns:1fr;}
+  .product-row,.stock-add-row,.stock-send-row{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .pay-methods{flex-wrap:wrap;}
+}
+/* ===== CHANGE / FORGOT PASSWORD ===== */
+.btn-chpass{background:none;border:2px solid var(--border);border-radius:8px;padding:6px 13px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:var(--navy);cursor:pointer;transition:all .2s;}
+.btn-chpass:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.forgot-link{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--orange);font-weight:700;cursor:pointer;text-decoration:none;letter-spacing:.3px;}
+.forgot-link:hover{text-decoration:underline;}
+.pass-strength{height:4px;border-radius:2px;margin-top:5px;margin-bottom:10px;transition:all .3s;background:var(--border);}
+.pass-strength.weak{background:#e53e3e;width:33%;}
+.pass-strength.medium{background:var(--yellow);width:66%;}
+.pass-strength.strong{background:var(--green);width:100%;}
+.pass-strength-label{font-size:11px;font-weight:700;margin-top:-6px;margin-bottom:10px;}
+.pass-strength-label.weak{color:#e53e3e;}
+.pass-strength-label.medium{color:var(--yellow);}
+.pass-strength-label.strong{color:var(--green);}
+.cp-field{margin-bottom:16px;}
+.cp-field label{display:block;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.cp-inp-wrap{position:relative;}
+.cp-inp{width:100%;padding:12px 40px 12px 14px;border:2px solid var(--border);border-radius:9px;font-family:'Barlow',sans-serif;font-size:15px;color:var(--text-dark);background:#fafbff;outline:none;transition:border-color .2s;}
+.cp-inp:focus{border-color:var(--orange);background:#fff;}
+.cp-inp.err{border-color:#e53e3e;}
+.cp-inp.ok{border-color:var(--green);}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--text-mid);padding:0;line-height:1;}
+.cp-error{color:#e53e3e;font-size:12px;font-weight:600;margin-top:4px;display:none;}
+.cp-error.show{display:block;}
+.btn-cp-submit{width:100%;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:14px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.btn-cp-submit:hover{background:var(--navy-light);}
+.cp-success{background:var(--green-light);color:var(--green);border-radius:8px;padding:12px 16px;font-size:14px;font-weight:600;text-align:center;display:none;margin-bottom:14px;}
+.cp-success.show{display:block;}
+.cp-user-select{display:flex;gap:8px;margin-bottom:18px;}
+.cp-user-btn{flex:1;padding:10px;border:2px solid var(--border);border-radius:9px;background:#fafbff;cursor:pointer;text-align:center;transition:all .2s;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;color:var(--text-mid);}
+.cp-user-btn:hover{border-color:var(--navy);}
+.cp-user-btn.active{border-color:var(--orange);background:#fff5eb;color:var(--navy);}
+
+/* ===== BARCODE FEATURE ===== */
+.mode-toggle{display:flex;gap:0;border:2px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;width:fit-content;}
+.mode-btn{padding:9px 22px;border:none;background:#fafbff;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-mid);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;}
+.mode-btn:hover{background:#f0f4ff;color:var(--navy);}
+.mode-btn.active{background:var(--navy);color:#fff;}
+.scan-panel{background:linear-gradient(135deg,#f0f4ff 0%,#fafbff 100%);border:2px dashed var(--navy);border-radius:12px;padding:20px 20px 14px;margin-bottom:14px;}
+.scan-panel.ready{border-color:var(--orange);border-style:solid;}
+.scan-panel.success{border-color:var(--green);border-style:solid;animation:scanSuccess .4s ease;}
+.scan-panel.error-state{border-color:var(--red);border-style:solid;animation:scanError .4s ease;}
+@keyframes scanSuccess{0%,100%{box-shadow:0 0 0 0 rgba(45,125,70,0)}50%{box-shadow:0 0 0 8px rgba(45,125,70,.2)}}
+@keyframes scanError{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.scan-input-wrap{display:flex;gap:10px;align-items:center;}
+.scan-icon-big{font-size:32px;flex-shrink:0;}
+.scan-input{flex:1;padding:13px 16px;border:2px solid var(--border);border-radius:9px;font-family:'Barlow Condensed',sans-serif;font-size:20px;letter-spacing:4px;color:var(--text-dark);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;text-align:center;text-transform:uppercase;}
+.scan-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(224,123,32,.12);}
+.scan-input::placeholder{font-size:14px;letter-spacing:1px;color:#ccc;}
+.btn-scan-add{background:var(--orange);color:#fff;border:none;border-radius:9px;padding:13px 18px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.btn-scan-add:hover{background:var(--orange-hover);}
+.btn-scan-add:disabled{background:#ccc;cursor:not-allowed;}
+.scan-product-preview{margin-top:12px;padding:12px 14px;background:#fff;border-radius:9px;border:1px solid var(--border);display:none;gap:14px;align-items:center;}
+.scan-product-preview.visible{display:flex;}
+.scan-preview-info{flex:1;}
+.scan-preview-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:1px;}
+.scan-preview-meta{font-size:13px;color:var(--text-mid);margin-top:2px;}
+.scan-preview-price{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--orange);}
+.scan-mini-inputs{display:flex;gap:8px;align-items:center;}
+.scan-mini-inp{width:72px;padding:8px 10px;border:2px solid var(--border);border-radius:7px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text-dark);background:#fafbff;outline:none;text-align:center;}
+.scan-mini-inp:focus{border-color:var(--orange);}
+.scan-mini-lbl{font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.scan-tip{font-size:12px;color:var(--text-mid);margin-top:10px;text-align:center;}
+.scan-tip strong{color:var(--navy);}
+.barcode-badge{font-family:'Courier New',monospace;font-size:11px;background:#f0f4ff;color:var(--navy);padding:2px 7px;border-radius:4px;letter-spacing:1.5px;border:1px solid var(--border);}
+
+/* Barcode Sheet Modal */
+.barcode-sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:10px 0;}
+.bc-tag{border:1.5px solid var(--border);border-radius:8px;padding:10px;text-align:center;background:#fff;}
+.bc-tag-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.5px;margin-bottom:2px;}
+.bc-tag-size{font-size:11px;color:var(--text-mid);margin-bottom:6px;}
+.bc-tag-lines{display:flex;flex-direction:column;gap:2px;align-items:center;margin-bottom:6px;}
+.bc-bar{height:28px;display:flex;gap:1px;align-items:flex-end;}
+.bc-bar span{background:var(--navy);border-radius:1px;}
+.bc-tag-code{font-family:'Courier New',monospace;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:2px;}
+.bc-tag-price{font-size:11px;color:var(--text-mid);margin-top:2px;}
+.btn-bc-sheet{background:var(--green);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:background .2s;}
+.btn-bc-sheet:hover{background:#246038;}
+.bc-modal-search{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text-dark);background:#fafbff;outline:none;margin-bottom:14px;}
+.bc-modal-search:focus{border-color:var(--orange);}
+
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  body>*{display:none!important;}
+  body{background:white!important;padding:0!important;margin:0!important;}
+  #printArea{display:block!important;padding:32px;font-family:'Barlow',sans-serif;}
+  #printArea .ph{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:2px solid #dde3f0;}
+  #printArea .pl{width:44px;height:44px;background:#1a2744!important;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff!important;font-weight:800;font-size:17px;font-family:'Barlow Condensed',sans-serif;flex-shrink:0;}
+  #printArea .pb{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#1a2744;letter-spacing:2px;text-transform:uppercase;display:block;}
+  #printArea .ps{font-size:11px;color:#888;}
+  #printArea .pn{margin-left:auto;font-size:12px;font-weight:700;color:#4a5568;text-align:right;}
+  #printArea .pc{font-size:14px;color:#4a5568;margin-bottom:8px;}
+  #printArea .ppay{display:inline-block;background:#f0f4ff;border-radius:6px;padding:4px 12px;font-size:13px;font-weight:700;color:#1a2744;margin-bottom:16px;}
+  #printArea table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13px;}
+  #printArea table thead tr{background:#1a2744!important;}
+  #printArea table thead th{padding:10px 12px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-align:left;color:#fff!important;}
+  #printArea table tbody td{padding:9px 12px;color:#1a2744;border-bottom:1px solid #dde3f0;}
+  #printArea .pt{background:#f5f7ff!important;border-radius:8px;padding:14px 16px;margin-bottom:16px;}
+  #printArea .ptl{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;color:#4a5568;}
+  #printArea .pg{display:flex;justify-content:space-between;padding-top:12px;margin-top:8px;border-top:2px solid #1a2744;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#1a2744;}
+  #printArea .pf{text-align:center;font-size:12px;color:#888;margin-top:14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-top">
+      <div class="login-logo">DD</div>
+      <span class="login-brand">Denim Dream Outlet</span>
+      <div class="login-tagline" style="font-weight:700;color:#666;font-size:14px;">Subhash Chowk, Latur</div>
+    </div>
+    <div class="login-divider"></div>
+    <div style="margin-bottom:10px"><span class="lbl">Select User</span></div>
+    <div class="user-pills">
+      <div class="user-pill active" id="pillWarehouse" onclick="selectUser('warehouse')">
+        <span class="pill-icon">🏭</span><span class="pill-label">Warehouse</span>
+      </div>
+      <div class="user-pill" id="pillStore" onclick="selectUser('store')">
+        <span class="pill-icon">🏪</span><span class="pill-label">Store</span>
+      </div>
+    </div>
+    <span class="lbl">Login</span>
+    <input type="text" class="login-input" id="loginUser" placeholder="Enter username" autocomplete="off">
+    <span class="lbl">Password</span>
+    <input type="password" class="login-input" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="login-error" id="loginError">❌ Invalid username or password</div>
+    <button class="btn-login" onclick="doLogin()">LOGIN →</button>
+    <a class="forgot-link" onclick="openForgotPassword()">🔑 Forgot Password?</a>
+    <div class="login-hint">🏭 <b>warehouse</b> / <b>wh@1234</b> &nbsp;·&nbsp; 🏪 <b>store</b> / <b>st@1234</b></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-box">DD</div>
+  <div class="brand-name">Denim Dream Outlet</div>
+  <div class="header-right">
+    <div class="date-badge" id="currentDate"></div>
+    <div class="inv-num" id="headerInvNum">INV-001</div>
+    <div class="user-badge">
+      <div class="badge-icon" id="badgeIcon">🏭</div>
+      <div class="badge-label" id="badgeLabel">Warehouse</div>
+    </div>
+    <button class="btn-chpass" onclick="openChangePassword()">🔒 Change Password</button>
+    <button class="btn-logout" onclick="logout()">LOGOUT</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" id="tabPOS" onclick="switchTab('pos')">🛒 POS</button>
+  <button class="tab-btn" id="tabInvoices" onclick="switchTab('invoices')">
+    🧾 Saved Invoices <span class="tab-badge" id="invCountBadge" style="display:none">0</span>
+  </button>
+  <button class="tab-btn" id="tabStock" onclick="switchTab('stock')">
+    📦 <span id="tabStockLabel">Stock Management</span>
+    <span class="tab-badge" id="pendingBadge" style="display:none">0</span>
+  </button>
+</div>
+
+<!-- ============= TAB: POS ============= -->
+<div class="tab-page active" id="pagePOS">
+  <div class="pos-layout">
+    <!-- LEFT -->
+    <div class="card">
+      <div class="section-title">Customer Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Customer Name</label>
+          <input type="text" id="customerName" placeholder="Enter customer name">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="customerPhone" placeholder="Enter phone number">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div class="section-title" style="margin:0;padding:0;border:0;">Add Products <span class="item-badge" id="itemCount">0</span></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="mode-toggle">
+            <button class="mode-btn active" id="modeManualBtn" onclick="setAddMode('manual')">📋 Manual</button>
+            <button class="mode-btn" id="modeScanBtn" onclick="setAddMode('scan')">📷 Scan</button>
+          </div>
+          <button class="btn-bc-sheet" onclick="openBarcodeSheet()" title="View all product barcodes">🏷️ Barcodes</button>
+        </div>
+      </div>
+
+      <!-- MANUAL MODE -->
+      <div id="manualPanel">
+        <div class="product-row">
+          <div>
+            <div class="field-label">Product</div>
+            <select id="productSelect" onchange="onProductChange()"><option value="">Select Product</option></select>
+          </div>
+          <div>
+            <div class="field-label">Size</div>
+            <select id="sizeSelect" onchange="onSizeChange()">
+              <option value="">Size</option>
+              <option>XS</option><option>S</option><option>M</option><option>L</option>
+              <option>XL</option><option>XXL</option>
+              <option>28</option><option>30</option><option>32</option><option>34</option>
+              <option>36</option><option>38</option><option>40</option><option>Free Size</option>
+            </select>
+          </div>
+          <div>
+            <div class="field-label">QTY</div>
+            <input type="number" class="num-input" id="qtyInput" value="1" min="1">
+            <div class="stock-hint" id="stockHint"></div>
+          </div>
+          <div>
+            <div class="field-label">Disc %</div>
+            <input type="number" class="num-input" id="discInput" value="0" min="0" max="100">
+          </div>
+          <div><button class="btn-add" onclick="addProduct()">ADD</button></div>
+        </div>
+      </div>
+
+      <!-- SCAN MODE -->
+      <div id="scanPanel" style="display:none;">
+        <div class="scan-panel" id="scanPanelBox">
+          <div class="scan-input-wrap">
+            <span class="scan-icon-big">📷</span>
+            <input type="text" class="scan-input" id="barcodeInput"
+              placeholder="Scan barcode or type code + Enter"
+              autocomplete="off" autocorrect="off" spellcheck="false"
+              onkeydown="onBarcodeKey(event)" oninput="onBarcodeInput()">
+            <button class="btn-scan-add" id="scanAddBtn" onclick="addScannedProduct()" disabled>ADD →</button>
+          </div>
+          <div class="scan-product-preview" id="scanPreview">
+            <div class="scan-preview-info">
+              <div class="scan-preview-name" id="scanPreviewName">—</div>
+              <div class="scan-preview-meta" id="scanPreviewMeta">—</div>
+            </div>
+            <div class="scan-preview-price" id="scanPreviewPrice">₹0</div>
+            <div class="scan-mini-inputs">
+              <div>
+                <div class="scan-mini-lbl">QTY</div>
+                <input type="number" class="scan-mini-inp" id="scanQty" value="1" min="1">
+              </div>
+              <div>
+                <div class="scan-mini-lbl">DISC %</div>
+                <input type="number" class="scan-mini-inp" id="scanDisc" value="0" min="0" max="100">
+              </div>
+            </div>
+          </div>
+          <div class="scan-tip">📡 Barcode scanner auto-detects · <strong>Enter</strong> to confirm · <strong>Esc</strong> to clear</div>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Product</th><th>Size</th><th>Price</th><th>Qty</th><th>Disc%</th><th>Total</th><th>Action</th></tr>
+        </thead>
+        <tbody id="productTableBody">
+          <tr><td colspan="7" class="empty-cell">No products added yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT: SUMMARY -->
+    <div class="card summary-card">
+      <div class="section-title">Invoice Summary</div>
+      <div class="sum-line"><span>Subtotal</span><span class="sum-val" id="subtotal">₹0.00</span></div>
+      <div class="sum-line"><span>Total Discount</span><span class="sum-val" id="totalDiscount">₹0.00</span></div>
+      <div class="extra-row">
+        <span style="font-size:15px;color:var(--text-mid)">Extra Discount</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="number" class="extra-inp" id="extraDiscount" value="0" min="0">
+          <button class="btn-apply" onclick="applyExtraDiscount()">APPLY</button>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="payment-section">
+        <div class="payment-label">Payment Method</div>
+        <div class="pay-methods">
+          <div class="pay-btn selected" id="pay-cash" onclick="selectPayment('cash')">
+            <span class="pay-icon">💵</span>CASH
+          </div>
+          <div class="pay-btn" id="pay-card" onclick="selectPayment('card')">
+            <span class="pay-icon">💳</span>CARD
+          </div>
+          <div class="pay-btn" id="pay-upi" onclick="selectPayment('upi')">
+            <span class="pay-icon">📲</span>UPI
+          </div>
+        </div>
+      </div>
+
+      <div class="grand-row">
+        <span class="grand-lbl">Grand Total</span>
+        <span class="grand-val" id="grandTotal">₹0.00</span>
+      </div>
+      <button class="btn-generate" onclick="generateInvoice()">🧾 Generate &amp; Save Invoice</button>
+      <button class="btn-clear" onclick="clearAll()">✕ Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============= TAB: SAVED INVOICES ============= -->
+<div class="tab-page" id="pageInvoices">
+  <div class="card">
+    <div class="section-title">🧾 Saved Invoices</div>
+    <div class="inv-search-bar">
+      <input type="text" class="inv-search-input" id="invSearch" placeholder="Search by invoice no. or customer name…" oninput="renderSavedInvoices()">
+      <select class="inv-filter-select" id="invPayFilter" onchange="renderSavedInvoices()">
+        <option value="">All Payment Methods</option>
+        <option value="cash">💵 Cash</option>
+        <option value="card">💳 Card</option>
+        <option value="upi">📲 UPI</option>
+      </select>
+    </div>
+    <div id="savedInvoicesContainer">
+      <div class="empty-state"><span class="empty-icon">🧾</span><p>No invoices saved yet. Generate a bill from the POS tab.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= TAB: STOCK — WAREHOUSE ============= -->
+<div class="tab-page" id="pageStockWarehouse">
+  <div class="stock-layout">
+    <div class="card">
+      <div class="section-title">➕ Add New Stock</div>
+      <div class="info-box">Add inventory received from supplier into the <strong>Warehouse</strong>.</div>
+      <div class="stock-add-row">
+        <div>
+          <div class="field-label">Product</div>
+          <select id="whAddProduct"><option value="">Select Product</option></select>
+        </div>
+        <div>
+          <div class="field-label">Size</div>
+          <select id="whAddSize">
+            <option value="">Size</option>
+            <option>XS</option><option>S</option><option>M</option><option>L</option>
+            <option>XL</option><option>XXL</option>
+            <option>28</option><option>30</option><option>32</option><option>34</option>
+            <option>36</option><option>38</option><option>40</option><option>Free Size</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Quantity</div>
+          <input type="number" class="num-input" id="whAddQty" value="1" min="1">
+        </div>
+        <div style="padding-top:22px">
+          <button class="btn-green" onclick="addWarehouseStock()" style="width:100%">ADD STOCK</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">📤 Send Stock to Store</div>
+      <div class="info-box">Pick items from warehouse and dispatch to the <strong>Store</strong>.</div>
+      <div class="stock-send-row">
+        <div>
+          <div class="field-label">Product</div>
+          <select id="whSendProduct"><option value="">Select Product</option></select>
+        </div>
+        <div>
+          <div class="field-label">Size</div>
+          <select id="whSendSize">
+            <option value="">Size</option>
+            <option>XS</option><option>S</option><option>M</option><option>L</option>
+            <option>XL</option><option>XXL</option>
+            <option>28</option><option>30</option><option>32</option><option>34</option>
+            <option>36</option><option>38</option><option>40</option><option>Free Size</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Qty to Send</div>
+          <input type="number" class="num-input" id="whSendQty" value="1" min="1">
+        </div>
+        <div style="padding-top:22px">
+          <button class="btn-send-y" onclick="addToSendList()" style="width:100%">+ ADD</button>
+        </div>
+      </div>
+      <div id="sendList"></div>
+      <button class="btn-green" style="width:100%;margin-top:4px" onclick="dispatchToStore()">📦 DISPATCH TO STORE</button>
+    </div>
+  </div>
+  <div class="card stock-full">
+    <div class="section-title">🏭 Warehouse Inventory</div>
+    <table class="data-table">
+      <thead><tr><th>Product</th><th>Size</th><th>Price</th><th style="text-align:right;padding-right:16px">In Stock</th></tr></thead>
+      <tbody id="whStockBody"><tr><td colspan="4" class="empty-cell">No stock in warehouse yet.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card stock-full">
+    <div class="section-title">📋 Dispatch History</div>
+    <table class="data-table">
+      <thead><tr><th>Transfer ID</th><th>Summary</th><th>Dispatched At</th><th>Status</th></tr></thead>
+      <tbody id="dispatchHistoryBody"><tr><td colspan="4" class="empty-cell">No dispatches yet.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============= TAB: STOCK — STORE ============= -->
+<div class="tab-page" id="pageStockStore">
+  <div class="card stock-full">
+    <div class="section-title">🏪 Store Inventory</div>
+    <table class="data-table">
+      <thead><tr><th>Product</th><th>Size</th><th>Price</th><th style="text-align:right;padding-right:16px">In Stock</th></tr></thead>
+      <tbody id="storeStockBody"><tr><td colspan="4" class="empty-cell">No stock in store yet.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card stock-full">
+    <div class="section-title">📥 Pending Stock from Warehouse</div>
+    <div id="pendingTransfersContainer">
+      <div style="text-align:center;color:#aab0c0;padding:22px;font-style:italic;font-size:14px">No pending stock transfers.</div>
+    </div>
+  </div>
+  <div class="card stock-full" style="margin-top:18px">
+    <div class="section-title">✅ Receive History</div>
+    <table class="data-table">
+      <thead><tr><th>Transfer ID</th><th>Summary</th><th>Received At</th><th>Status</th></tr></thead>
+      <tbody id="receiveHistoryBody"><tr><td colspan="4" class="empty-cell">No received transfers yet.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div class="modal-overlay" id="changePassModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header" style="margin-bottom:20px;padding-bottom:14px;">
+      <div class="modal-logo" style="background:var(--navy);">🔒</div>
+      <div>
+        <div class="modal-brand" style="font-size:18px;">Change Password</div>
+        <div style="font-size:11px;color:#888;" id="cpSubtitle">Update your login password</div>
+      </div>
+      <button class="btn-close-modal" style="flex:0;padding:7px 14px;font-size:13px;margin-left:auto;" onclick="closeModal('changePassModal')">✕</button>
+    </div>
+    <div class="cp-success" id="cpSuccess">✅ Password changed successfully!</div>
+    <div class="cp-field">
+      <label>Current Password</label>
+      <div class="cp-inp-wrap">
+        <input class="cp-inp" type="password" id="cpCurrent" placeholder="Enter current password">
+        <button class="eye-btn" onclick="toggleEye('cpCurrent',this)">👁️</button>
+      </div>
+      <div class="cp-error" id="cpCurrentErr">Incorrect current password</div>
+    </div>
+    <div class="cp-field">
+      <label>New Password</label>
+      <div class="cp-inp-wrap">
+        <input class="cp-inp" type="password" id="cpNew" placeholder="Enter new password" oninput="checkPassStrength(this.value)">
+        <button class="eye-btn" onclick="toggleEye('cpNew',this)">👁️</button>
+      </div>
+      <div class="pass-strength" id="passStrengthBar"></div>
+      <div class="pass-strength-label" id="passStrengthLbl"></div>
+    </div>
+    <div class="cp-field">
+      <label>Confirm New Password</label>
+      <div class="cp-inp-wrap">
+        <input class="cp-inp" type="password" id="cpConfirm" placeholder="Re-enter new password">
+        <button class="eye-btn" onclick="toggleEye('cpConfirm',this)">👁️</button>
+      </div>
+      <div class="cp-error" id="cpConfirmErr">Passwords do not match</div>
+    </div>
+    <button class="btn-cp-submit" onclick="submitChangePassword()">UPDATE PASSWORD</button>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-overlay" id="forgotPassModal" style="z-index:10000;">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header" style="margin-bottom:20px;padding-bottom:14px;">
+      <div class="modal-logo" style="background:var(--orange);">🔑</div>
+      <div>
+        <div class="modal-brand" style="font-size:18px;">Reset Password</div>
+        <div style="font-size:11px;color:#888;">Use master PIN to reset</div>
+      </div>
+      <button class="btn-close-modal" style="flex:0;padding:7px 14px;font-size:13px;margin-left:auto;" onclick="closeModal('forgotPassModal');resetForgotForm()">✕</button>
+    </div>
+
+    <!-- Step 1: Select account + enter master PIN -->
+    <div id="fpStep1">
+      <div style="font-size:13px;color:var(--text-mid);margin-bottom:14px;">Select the account you want to reset:</div>
+      <div class="cp-user-select">
+        <div class="cp-user-btn active" id="fpBtnWarehouse" onclick="selectFpUser('warehouse')">🏭 Warehouse</div>
+        <div class="cp-user-btn" id="fpBtnStore" onclick="selectFpUser('store')">🏪 Store</div>
+      </div>
+      <div class="cp-field">
+        <label>Master Admin PIN</label>
+        <div class="cp-inp-wrap">
+          <input class="cp-inp" type="password" id="fpPin" placeholder="Enter master PIN" onkeydown="if(event.key==='Enter')verifyMasterPin()">
+          <button class="eye-btn" onclick="toggleEye('fpPin',this)">👁️</button>
+        </div>
+        <div class="cp-error" id="fpPinErr">❌ Incorrect master PIN</div>
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-bottom:16px;text-align:center;">Default PIN: <b style="color:var(--text-mid)">DD@9999</b> — change it after first use</div>
+      <button class="btn-cp-submit" onclick="verifyMasterPin()">VERIFY PIN →</button>
+    </div>
+
+    <!-- Step 2: Set new password -->
+    <div id="fpStep2" style="display:none;">
+      <div style="background:#f0f4ff;border-radius:9px;padding:11px 14px;margin-bottom:18px;font-size:13px;color:var(--navy);font-weight:600;">
+        Setting new password for: <span id="fpAccountLabel" style="color:var(--orange)">Warehouse</span>
+      </div>
+      <div class="cp-field">
+        <label>New Password</label>
+        <div class="cp-inp-wrap">
+          <input class="cp-inp" type="password" id="fpNew" placeholder="Enter new password" oninput="checkPassStrength2(this.value)">
+          <button class="eye-btn" onclick="toggleEye('fpNew',this)">👁️</button>
+        </div>
+        <div class="pass-strength" id="passStrengthBar2"></div>
+        <div class="pass-strength-label" id="passStrengthLbl2"></div>
+      </div>
+      <div class="cp-field">
+        <label>Confirm New Password</label>
+        <div class="cp-inp-wrap">
+          <input class="cp-inp" type="password" id="fpConfirm" placeholder="Re-enter new password">
+          <button class="eye-btn" onclick="toggleEye('fpConfirm',this)">👁️</button>
+        </div>
+        <div class="cp-error" id="fpConfirmErr">Passwords do not match</div>
+      </div>
+      <div class="cp-success" id="fpSuccess">✅ Password reset successfully! You can now login.</div>
+      <button class="btn-cp-submit" onclick="submitForgotPassword()">RESET PASSWORD</button>
+    </div>
+  </div>
+</div>
+
+<!-- BARCODE SHEET MODAL -->
+<div class="modal-overlay" id="barcodeModal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <div class="modal-logo">🏷️</div>
+      <div>
+        <div class="modal-brand">Product Barcodes</div>
+        <div style="font-size:11px;color:#888">Denim Dream Outlet — SKU Reference Sheet</div>
+      </div>
+      <button class="btn-close-modal" style="flex:0;padding:7px 14px;font-size:13px;margin-left:auto;" onclick="closeModal('barcodeModal')">✕ CLOSE</button>
+    </div>
+    <input type="text" class="bc-modal-search" id="bcSearch" placeholder="Search product or barcode code…" oninput="renderBarcodeSheet()">
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+      <select id="bcSizeFilter" class="inv-filter-select" onchange="renderBarcodeSheet()" style="padding:9px 12px;font-size:13px;">
+        <option value="">All Sizes</option>
+        <option>XS</option><option>S</option><option>M</option><option>L</option>
+        <option>XL</option><option>XXL</option>
+        <option>28</option><option>30</option><option>32</option><option>34</option>
+        <option>36</option><option>38</option><option>40</option><option>Free Size</option>
+      </select>
+      <button class="btn-print" style="flex:0;padding:9px 18px;font-size:13px;" onclick="printBarcodes()">🖨️ PRINT SHEET</button>
+    </div>
+    <div class="barcode-sheet" id="barcodeSheetGrid"></div>
+  </div>
+</div>
+
+<!-- INVOICE PREVIEW MODAL -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-logo">DD</div>
+      <div>
+        <div class="modal-brand">Denim Dream Outlet</div>
+        <div style="font-size:11px;color:#888">Your Premium Denim Store</div>
+      </div>
+      <div class="modal-inv-no" id="modalInvNum"></div>
+    </div>
+    <div class="modal-customer" id="modalCustomer"></div>
+    <div class="modal-pay-badge" id="modalPayBadge"></div>
+    <table class="modal-table">
+      <thead><tr><th>#</th><th>Product</th><th>Size</th><th>Qty</th><th>Price</th><th>Disc</th><th>Total</th></tr></thead>
+      <tbody id="modalTableBody"></tbody>
+    </table>
+    <div class="modal-totals">
+      <div class="modal-total-line"><span>Subtotal</span><span id="modalSubtotal"></span></div>
+      <div class="modal-total-line"><span>Total Discount</span><span id="modalDiscount"></span></div>
+      <div class="modal-total-line" id="extraDiscLine" style="display:none"><span>Extra Discount</span><span id="modalExtraDisc"></span></div>
+      <div class="modal-grand"><span>Grand Total</span><span id="modalGrand"></span></div>
+    </div>
+    <div style="font-size:12px;color:#888;text-align:center;margin-bottom:14px">Thank you for shopping at Denim Dream Outlet! 🧡</div>
+    <div class="modal-actions">
+      <button class="btn-print" onclick="printCurrentInvoice()">🖨️ PRINT</button>
+      <button class="btn-close-modal" onclick="closeModal('invoiceModal')">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- PRINT AREA - only this is visible when printing -->
+<div id="printArea" style="display:none"></div>
+
+<script>
+// =================== PRODUCT CATALOG ===================
+const PRODUCTS=[
+  {name:'Slim Fit Jeans',category:'Jeans - Men',price:1299},
+  {name:'Regular Fit Jeans',category:'Jeans - Men',price:999},
+  {name:'Skinny Jeans',category:'Jeans - Men',price:1199},
+  {name:'Bootcut Jeans',category:'Jeans - Men',price:1099},
+  {name:'Cargo Jeans',category:'Jeans - Men',price:1399},
+  {name:'Distressed Jeans',category:'Jeans - Men',price:1499},
+  {name:'High Waist Jeans',category:'Jeans - Women',price:1399},
+  {name:'Flare Jeans',category:'Jeans - Women',price:1299},
+  {name:'Mom Jeans',category:'Jeans - Women',price:1199},
+  {name:'Jeggings',category:'Jeans - Women',price:999},
+  {name:'Straight Cut Jeans',category:'Jeans - Women',price:1099},
+  {name:'Denim Shirt',category:'Shirts & Tops',price:799},
+  {name:'Chambray Shirt',category:'Shirts & Tops',price:699},
+  {name:'Denim Crop Top',category:'Shirts & Tops',price:599},
+  {name:'Western Shirt',category:'Shirts & Tops',price:899},
+  {name:'Classic Denim Jacket',category:'Jackets',price:1899},
+  {name:'Oversized Denim Jacket',category:'Jackets',price:2099},
+  {name:'Sherpa Lined Jacket',category:'Jackets',price:2499},
+  {name:'Denim Shorts (Men)',category:'Shorts & Skirts',price:699},
+  {name:'Denim Shorts (Women)',category:'Shorts & Skirts',price:749},
+  {name:'Denim Skirt',category:'Shorts & Skirts',price:849},
+  {name:'Mini Denim Skirt',category:'Shorts & Skirts',price:799},
+  {name:'Denim Cap',category:'Accessories',price:299},
+  {name:'Denim Tote Bag',category:'Accessories',price:499},
+  {name:'Denim Belt',category:'Accessories',price:249},
+];
+function getPrice(n){const p=PRODUCTS.find(x=>x.name===n);return p?p.price:0;}
+
+// =================== BARCODE SYSTEM ===================
+const ALL_SIZES=['XS','S','M','L','XL','XXL','28','30','32','34','36','38','40','Free Size'];
+const SIZE_CODE={'XS':'XS','S':'S','M':'M','L':'L','XL':'XL','XXL':'XX','28':'28','30':'30','32':'32','34':'34','36':'36','38':'38','40':'40','Free Size':'FS'};
+const CODE_SIZE={}; // reverse map
+Object.entries(SIZE_CODE).forEach(([s,c])=>CODE_SIZE[c]=s);
+
+// Generate barcode map: DD001M -> {name, size, price}
+const BARCODE_MAP={};
+PRODUCTS.forEach((p,i)=>{
+  const idx=String(i+1).padStart(3,'0');
+  ALL_SIZES.forEach(size=>{
+    const code='DD'+idx+SIZE_CODE[size];
+    BARCODE_MAP[code]={name:p.name,size,price:p.price};
+  });
+});
+// Helper: get barcode for a product+size
+function getBarcode(name,size){
+  const i=PRODUCTS.findIndex(p=>p.name===name);
+  if(i<0)return'';
+  return'DD'+String(i+1).padStart(3,'0')+SIZE_CODE[size];
+}
+
+// ========== ADD MODE TOGGLE ==========
+let currentAddMode='manual';
+let scannedItem=null;
+let barcodeBuffer='';
+let barcodeTimer=null;
+const SCANNER_SPEED_MS=80; // chars faster than this = scanner
+
+function setAddMode(mode){
+  currentAddMode=mode;
+  document.getElementById('manualPanel').style.display=mode==='manual'?'block':'none';
+  document.getElementById('scanPanel').style.display=mode==='scan'?'block':'none';
+  document.getElementById('modeManualBtn').classList.toggle('active',mode==='manual');
+  document.getElementById('modeScanBtn').classList.toggle('active',mode==='scan');
+  if(mode==='scan'){
+    clearScanState();
+    setTimeout(()=>document.getElementById('barcodeInput').focus(),100);
+  }
+}
+
+function clearScanState(){
+  scannedItem=null;
+  document.getElementById('barcodeInput').value='';
+  document.getElementById('scanPreview').classList.remove('visible');
+  document.getElementById('scanAddBtn').disabled=true;
+  document.getElementById('scanPanelBox').className='scan-panel';
+  document.getElementById('scanQty').value=1;
+  document.getElementById('scanDisc').value=0;
+}
+
+let lastKeyTime=0;
+function onBarcodeKey(e){
+  if(e.key==='Escape'){clearScanState();return;}
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const val=document.getElementById('barcodeInput').value.trim().toUpperCase();
+    if(val)lookupBarcode(val);
+    return;
+  }
+}
+
+function onBarcodeInput(){
+  // Detect scanner (very fast input burst)
+  const now=Date.now();
+  const timeDiff=now-lastKeyTime;
+  lastKeyTime=now;
+  clearTimeout(barcodeTimer);
+  const val=document.getElementById('barcodeInput').value.trim().toUpperCase();
+  if(timeDiff<SCANNER_SPEED_MS){
+    // Scanner detected — wait briefly then auto-lookup
+    barcodeTimer=setTimeout(()=>{
+      const v=document.getElementById('barcodeInput').value.trim().toUpperCase();
+      if(v.length>=4)lookupBarcode(v);
+    },150);
+  }
+}
+
+function lookupBarcode(code){
+  const item=BARCODE_MAP[code];
+  const box=document.getElementById('scanPanelBox');
+  if(!item){
+    box.className='scan-panel error-state';
+    showToast(`❌ Barcode "${code}" not found!`,'error');
+    setTimeout(()=>{box.className='scan-panel ready';},600);
+    document.getElementById('barcodeInput').value='';
+    return;
+  }
+  scannedItem=item;
+  box.className='scan-panel success';
+  setTimeout(()=>box.className='scan-panel ready',500);
+  document.getElementById('scanPreviewName').textContent=item.name;
+  document.getElementById('scanPreviewMeta').textContent=`Size: ${item.size} · Code: ${code}`;
+  document.getElementById('scanPreviewPrice').textContent='₹'+item.price.toLocaleString('en-IN');
+  document.getElementById('scanPreview').classList.add('visible');
+  document.getElementById('scanAddBtn').disabled=false;
+  document.getElementById('scanQty').focus();
+  document.getElementById('scanQty').select();
+}
+
+function addScannedProduct(){
+  if(!scannedItem){showToast('Scan a barcode first!','error');return;}
+  const{name,size,price}=scannedItem;
+  const qty=parseInt(document.getElementById('scanQty').value)||1;
+  const disc=parseFloat(document.getElementById('scanDisc').value)||0;
+  if(qty<1){showToast('Enter valid quantity!','error');return;}
+  const avail=getAvailableQty(name,size);
+  const used=getCartQtyUsed(name,size);
+  const loc=currentUser==='warehouse'?'warehouse':'store';
+  if(avail<=0){showToast(`❌ "${name}" (${size}) is out of stock in ${loc}!`,'error');return;}
+  if(avail<used+qty){showToast(`❌ Only ${avail-used} available in ${loc}!`,'error');return;}
+  const existing=items.find(i=>i.name===name&&i.size===size&&i.disc===disc);
+  if(existing)existing.qty+=qty;
+  else items.push({name,size,qty,price,disc});
+  renderTable();updateSummary();
+  showToast(`✅ ${qty}× ${name} (${size}) added`,'success');
+  clearScanState();
+  setTimeout(()=>document.getElementById('barcodeInput').focus(),100);
+}
+
+// ========== BARCODE SHEET ==========
+function openBarcodeSheet(){
+  document.getElementById('bcSearch').value='';
+  document.getElementById('bcSizeFilter').value='';
+  renderBarcodeSheet();
+  document.getElementById('barcodeModal').classList.add('open');
+}
+
+function generateBarsHTML(code){
+  // Visual barcode bars from code chars
+  let h='';
+  for(let i=0;i<code.length;i++){
+    const c=code.charCodeAt(i);
+    const w=((c%3)+1)*2;
+    const gap=((c+i)%2)+1;
+    h+=`<span style="width:${w}px;height:${20+(i%3)*5}px;margin-right:${gap}px;"></span>`;
+  }
+  return h;
+}
+
+function renderBarcodeSheet(){
+  const q=(document.getElementById('bcSearch').value||'').toLowerCase();
+  const sf=document.getElementById('bcSizeFilter').value;
+  const grid=document.getElementById('barcodeSheetGrid');
+  let entries=[];
+  PRODUCTS.forEach((p,i)=>{
+    ALL_SIZES.forEach(size=>{
+      const code='DD'+String(i+1).padStart(3,'0')+SIZE_CODE[size];
+      if(q&&!p.name.toLowerCase().includes(q)&&!code.toLowerCase().includes(q))return;
+      if(sf&&size!==sf)return;
+      entries.push({name:p.name,size,price:p.price,code});
+    });
+  });
+  if(!entries.length){grid.innerHTML='<div style="text-align:center;color:#aab0c0;padding:22px;font-style:italic;grid-column:1/-1">No barcodes match your search.</div>';return;}
+  grid.innerHTML=entries.map(e=>`
+    <div class="bc-tag">
+      <div class="bc-tag-name">${e.name}</div>
+      <div class="bc-tag-size">Size: ${e.size}</div>
+      <div class="bc-bar">${generateBarsHTML(e.code)}</div>
+      <div class="bc-tag-code">${e.code}</div>
+      <div class="bc-tag-price">₹${e.price.toLocaleString('en-IN')}</div>
+    </div>`).join('');
+}
+
+function printBarcodes(){
+  const grid=document.getElementById('barcodeSheetGrid');
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Denim Dream — Barcode Sheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Barlow',sans-serif;padding:20px;background:#fff;}
+  h2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#1a2744;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;}
+  .bc-tag{border:1.5px solid #dde3f0;border-radius:8px;padding:10px;text-align:center;}
+  .bc-tag-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#1a2744;margin-bottom:2px;}
+  .bc-tag-size{font-size:11px;color:#4a5568;margin-bottom:6px;}
+  .bc-bar{height:28px;display:flex;gap:1px;align-items:flex-end;justify-content:center;margin-bottom:6px;}
+  .bc-bar span{background:#1a2744;border-radius:1px;}
+  .bc-tag-code{font-family:'Courier New',monospace;font-size:12px;font-weight:700;color:#1a2744;letter-spacing:2px;}
+  .bc-tag-price{font-size:11px;color:#4a5568;margin-top:2px;}
+  </style></head><body>
+  <h2>Denim Dream Outlet — Barcode Reference Sheet</h2>
+  <div class="grid">${grid.innerHTML}</div>
+  </body></html>`);
+  w.document.close();
+  w.onload=()=>w.print();
+}
+
+
+function buildSelect(el){
+  const cats={};
+  PRODUCTS.forEach(p=>{if(!cats[p.category])cats[p.category]=[];cats[p.category].push(p);});
+  let h='<option value="">Select Product</option>';
+  for(const[cat,prods]of Object.entries(cats)){
+    h+=`<optgroup label="${cat}">`;
+    prods.forEach(p=>{h+=`<option value="${p.name}">${p.name} — ₹${p.price.toLocaleString('en-IN')}</option>`;});
+    h+='</optgroup>';
+  }
+  el.innerHTML=h;
+}
+
+// =================== STATE ===================
+let currentUser=null,items=[],extraDiscountApplied=0,invoiceCounter=1;
+let warehouseStock={},storeStock={};
+let pendingTransfers=[],dispatchHistory=[],receiveHistory=[],sendCart=[];
+let transferCounter=1;
+let savedInvoices=[];
+let selectedPayment='cash';
+
+// =================== USERS & PASSWORD STORAGE ===================
+// Passwords saved to localStorage so they persist across refreshes
+const DEFAULT_PASSWORDS = { warehouse: 'wh@1234', store: 'st@1234' };
+const DEFAULT_MASTER_PIN = 'DD@9999';
+
+function loadPasswords() {
+  try {
+    const saved = localStorage.getItem('dd_passwords');
+    return saved ? JSON.parse(saved) : { ...DEFAULT_PASSWORDS };
+  } catch(e) { return { ...DEFAULT_PASSWORDS }; }
+}
+function savePasswords(pw) {
+  try { localStorage.setItem('dd_passwords', JSON.stringify(pw)); } catch(e) {}
+}
+function loadMasterPin() {
+  try { return localStorage.getItem('dd_master_pin') || DEFAULT_MASTER_PIN; } catch(e) { return DEFAULT_MASTER_PIN; }
+}
+function saveMasterPin(pin) {
+  try { localStorage.setItem('dd_master_pin', pin); } catch(e) {}
+}
+
+let PASSWORDS = loadPasswords();
+
+const USERS={
+  warehouse:{label:'Warehouse',icon:'🏭'},
+  store:{label:'Store',icon:'🏪'}
+};
+const PAY_INFO={
+  cash:{icon:'💵',label:'Cash'},
+  card:{icon:'💳',label:'Card'},
+  upi:{icon:'📲',label:'UPI'}
+};
+
+// =================== AUTH ===================
+let selectedPill='warehouse';
+function selectUser(role){
+  selectedPill=role;
+  document.getElementById('pillWarehouse').classList.toggle('active',role==='warehouse');
+  document.getElementById('pillStore').classList.toggle('active',role==='store');
+  document.getElementById('loginUser').value=role;
+}
+selectUser('warehouse');
+
+function doLogin(){
+  const user=document.getElementById('loginUser').value.trim().toLowerCase();
+  const pass=document.getElementById('loginPass').value;
+  const errEl=document.getElementById('loginError');
+  const uEl=document.getElementById('loginUser'),pEl=document.getElementById('loginPass');
+  uEl.classList.remove('error');pEl.classList.remove('error');errEl.classList.remove('show');
+  if(USERS[user]&&PASSWORDS[user]===pass){
+    currentUser=user;
+    document.getElementById('badgeIcon').textContent=USERS[user].icon;
+    document.getElementById('badgeLabel').textContent=USERS[user].label;
+    document.getElementById('loginScreen').classList.add('hidden');
+    pEl.value='';applyUserUI();switchTab('pos');
+  } else {
+    uEl.classList.add('error');pEl.classList.add('error');errEl.classList.add('show');pEl.value='';
+  }
+}
+function logout(){
+  if(!confirm('Logout from the POS system?'))return;
+  currentUser=null;
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('loginUser').value='warehouse';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginError').classList.remove('show');
+  selectUser('warehouse');
+}
+function applyUserUI(){
+  const isWH=currentUser==='warehouse';
+  document.getElementById('tabStockLabel').textContent=isWH?'Stock Management':'Receive Stock';
+  updatePendingBadge();
+}
+
+// =================== CHANGE PASSWORD ===================
+function openChangePassword(){
+  // Reset form
+  ['cpCurrent','cpNew','cpConfirm'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.value=''; el.type='password'; el.classList.remove('err','ok');
+  });
+  document.getElementById('cpCurrentErr').classList.remove('show');
+  document.getElementById('cpConfirmErr').classList.remove('show');
+  document.getElementById('cpSuccess').classList.remove('show');
+  document.getElementById('passStrengthBar').className='pass-strength';
+  document.getElementById('passStrengthLbl').textContent='';
+  document.getElementById('cpSubtitle').textContent=
+    (currentUser==='warehouse'?'🏭 Warehouse':'🏪 Store')+' — Update your password';
+  document.getElementById('changePassModal').classList.add('open');
+}
+
+function toggleEye(inputId, btn){
+  const inp=document.getElementById(inputId);
+  inp.type=inp.type==='password'?'text':'password';
+  btn.textContent=inp.type==='password'?'👁️':'🙈';
+}
+
+function checkPassStrength(val){
+  const bar=document.getElementById('passStrengthBar');
+  const lbl=document.getElementById('passStrengthLbl');
+  if(!val){bar.className='pass-strength';lbl.textContent='';lbl.className='pass-strength-label';return;}
+  const strong=val.length>=8&&/[A-Z]/.test(val)&&/[0-9]/.test(val)&&/[^A-Za-z0-9]/.test(val);
+  const medium=val.length>=6&&(/[A-Z]/.test(val)||/[0-9]/.test(val));
+  if(strong){bar.className='pass-strength strong';lbl.className='pass-strength-label strong';lbl.textContent='Strong ✓';}
+  else if(medium){bar.className='pass-strength medium';lbl.className='pass-strength-label medium';lbl.textContent='Medium';}
+  else{bar.className='pass-strength weak';lbl.className='pass-strength-label weak';lbl.textContent='Weak';}
+}
+function checkPassStrength2(val){
+  const bar=document.getElementById('passStrengthBar2');
+  const lbl=document.getElementById('passStrengthLbl2');
+  if(!val){bar.className='pass-strength';lbl.textContent='';lbl.className='pass-strength-label';return;}
+  const strong=val.length>=8&&/[A-Z]/.test(val)&&/[0-9]/.test(val)&&/[^A-Za-z0-9]/.test(val);
+  const medium=val.length>=6&&(/[A-Z]/.test(val)||/[0-9]/.test(val));
+  if(strong){bar.className='pass-strength strong';lbl.className='pass-strength-label strong';lbl.textContent='Strong ✓';}
+  else if(medium){bar.className='pass-strength medium';lbl.className='pass-strength-label medium';lbl.textContent='Medium';}
+  else{bar.className='pass-strength weak';lbl.className='pass-strength-label weak';lbl.textContent='Weak';}
+}
+
+function submitChangePassword(){
+  const cur=document.getElementById('cpCurrent').value;
+  const nw=document.getElementById('cpNew').value;
+  const conf=document.getElementById('cpConfirm').value;
+  let ok=true;
+  // Check current password
+  document.getElementById('cpCurrentErr').classList.remove('show');
+  document.getElementById('cpConfirmErr').classList.remove('show');
+  document.getElementById('cpCurrent').classList.remove('err','ok');
+  document.getElementById('cpNew').classList.remove('err','ok');
+  document.getElementById('cpConfirm').classList.remove('err','ok');
+  if(PASSWORDS[currentUser]!==cur){
+    document.getElementById('cpCurrentErr').classList.add('show');
+    document.getElementById('cpCurrent').classList.add('err');
+    ok=false;
+  } else {
+    document.getElementById('cpCurrent').classList.add('ok');
+  }
+  if(!nw||nw.length<4){
+    showToast('New password must be at least 4 characters','error');
+    document.getElementById('cpNew').classList.add('err');
+    ok=false;
+  }
+  if(nw!==conf){
+    document.getElementById('cpConfirmErr').classList.add('show');
+    document.getElementById('cpConfirm').classList.add('err');
+    ok=false;
+  }
+  if(!ok)return;
+  // Save new password
+  PASSWORDS[currentUser]=nw;
+  savePasswords(PASSWORDS);
+  document.getElementById('cpSuccess').classList.add('show');
+  document.getElementById('cpCurrent').value='';
+  document.getElementById('cpNew').value='';
+  document.getElementById('cpConfirm').value='';
+  document.getElementById('passStrengthBar').className='pass-strength';
+  document.getElementById('passStrengthLbl').textContent='';
+  showToast('✅ Password updated successfully!','success');
+  setTimeout(()=>closeModal('changePassModal'),1800);
+}
+
+// =================== FORGOT PASSWORD ===================
+let fpSelectedUser='warehouse';
+
+function openForgotPassword(){
+  resetForgotForm();
+  document.getElementById('forgotPassModal').classList.add('open');
+}
+
+function resetForgotForm(){
+  fpSelectedUser='warehouse';
+  document.getElementById('fpBtnWarehouse').classList.add('active');
+  document.getElementById('fpBtnStore').classList.remove('active');
+  document.getElementById('fpPin').value='';
+  document.getElementById('fpPin').type='password';
+  document.getElementById('fpPinErr').classList.remove('show');
+  document.getElementById('fpNew').value='';
+  document.getElementById('fpNew').type='password';
+  document.getElementById('fpConfirm').value='';
+  document.getElementById('fpConfirm').type='password';
+  document.getElementById('fpConfirmErr').classList.remove('show');
+  document.getElementById('fpSuccess').classList.remove('show');
+  document.getElementById('passStrengthBar2').className='pass-strength';
+  document.getElementById('passStrengthLbl2').textContent='';
+  document.getElementById('fpStep1').style.display='block';
+  document.getElementById('fpStep2').style.display='none';
+}
+
+function selectFpUser(role){
+  fpSelectedUser=role;
+  document.getElementById('fpBtnWarehouse').classList.toggle('active',role==='warehouse');
+  document.getElementById('fpBtnStore').classList.toggle('active',role==='store');
+}
+
+function verifyMasterPin(){
+  const pin=document.getElementById('fpPin').value;
+  document.getElementById('fpPinErr').classList.remove('show');
+  if(pin!==loadMasterPin()){
+    document.getElementById('fpPinErr').classList.add('show');
+    document.getElementById('fpPin').classList.add('err');
+    setTimeout(()=>{
+      document.getElementById('fpPin').classList.remove('err');
+      document.getElementById('fpPin').value='';
+    },600);
+    return;
+  }
+  // Correct PIN — move to step 2
+  document.getElementById('fpStep1').style.display='none';
+  document.getElementById('fpStep2').style.display='block';
+  document.getElementById('fpAccountLabel').textContent=
+    fpSelectedUser==='warehouse'?'🏭 Warehouse':'🏪 Store';
+}
+
+function submitForgotPassword(){
+  const nw=document.getElementById('fpNew').value;
+  const conf=document.getElementById('fpConfirm').value;
+  document.getElementById('fpConfirmErr').classList.remove('show');
+  document.getElementById('fpNew').classList.remove('err','ok');
+  document.getElementById('fpConfirm').classList.remove('err','ok');
+  if(!nw||nw.length<4){
+    showToast('Password must be at least 4 characters','error');
+    document.getElementById('fpNew').classList.add('err');
+    return;
+  }
+  if(nw!==conf){
+    document.getElementById('fpConfirmErr').classList.add('show');
+    document.getElementById('fpConfirm').classList.add('err');
+    return;
+  }
+  PASSWORDS[fpSelectedUser]=nw;
+  savePasswords(PASSWORDS);
+  document.getElementById('fpSuccess').classList.add('show');
+  document.getElementById('fpNew').value='';
+  document.getElementById('fpConfirm').value='';
+  showToast('✅ Password reset! Login with your new password.','success');
+  setTimeout(()=>{closeModal('forgotPassModal');resetForgotForm();},1800);
+}
+
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(tab==='pos'){
+    document.getElementById('pagePOS').classList.add('active');
+    document.getElementById('tabPOS').classList.add('active');
+  } else if(tab==='invoices'){
+    document.getElementById('pageInvoices').classList.add('active');
+    document.getElementById('tabInvoices').classList.add('active');
+    renderSavedInvoices();
+  } else {
+    if(currentUser==='warehouse'){
+      document.getElementById('pageStockWarehouse').classList.add('active');
+      renderWarehouseStock();renderDispatchHistory();
+    } else {
+      document.getElementById('pageStockStore').classList.add('active');
+      renderStoreStock();renderPendingTransfers();renderReceiveHistory();
+    }
+    document.getElementById('tabStock').classList.add('active');
+  }
+}
+
+// =================== INIT ===================
+const now=new Date();
+document.getElementById('currentDate').textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+buildSelect(document.getElementById('productSelect'));
+buildSelect(document.getElementById('whAddProduct'));
+buildSelect(document.getElementById('whSendProduct'));
+
+// =================== HELPERS ===================
+function fmt(n){return'₹'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function key(name,size){return name+'|||'+size;}
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.borderLeftColor=type==='success'?'#2d7d46':type==='error'?'#c53030':'#e07b20';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+}
+function updatePendingBadge(){
+  const count=pendingTransfers.filter(t=>t.status==='pending').length;
+  const badge=document.getElementById('pendingBadge');
+  if(count>0&&currentUser==='store'){badge.textContent=count;badge.style.display='inline-block';}
+  else badge.style.display='none';
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+// =================== PAYMENT ===================
+function selectPayment(method){
+  selectedPayment=method;
+  document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('pay-'+method).classList.add('selected');
+}
+
+// =================== STOCK AVAILABILITY ===================
+function getAvailableQty(name,size){
+  if(currentUser==='store') return storeStock[key(name,size)]||0;
+  if(currentUser==='warehouse') return warehouseStock[key(name,size)]||0;
+  return 0;
+}
+function getCartQtyUsed(name,size){
+  const it=items.find(i=>i.name===name&&i.size===size);
+  return it?it.qty:0;
+}
+function onProductChange(){
+  document.getElementById('sizeSelect').value='';
+  document.getElementById('stockHint').textContent='';
+  document.getElementById('stockHint').className='stock-hint';
+}
+function onSizeChange(){
+  const name=document.getElementById('productSelect').value;
+  const size=document.getElementById('sizeSelect').value;
+  const hint=document.getElementById('stockHint');
+  if(!name||!size){hint.textContent='';hint.className='stock-hint';return;}
+  const avail=getAvailableQty(name,size);
+  const used=getCartQtyUsed(name,size);
+  const rem=avail-used;
+  const loc=currentUser==='warehouse'?'warehouse':'store';
+  if(rem<=0){
+    hint.textContent=`Out of stock in ${loc}!`;hint.className='stock-hint out';
+    document.getElementById('qtyInput').value=0;
+  } else if(rem<=5){
+    hint.textContent=`Only ${rem} left in ${loc}`;hint.className='stock-hint low';
+    document.getElementById('qtyInput').value=1;
+  } else {
+    hint.textContent=`${rem} available in ${loc}`;hint.className='stock-hint';
+    document.getElementById('qtyInput').value=1;
+  }
+}
+
+// =================== POS ===================
+function addProduct(){
+  const sel=document.getElementById('productSelect');
+  const sizeEl=document.getElementById('sizeSelect');
+  const qtyEl=document.getElementById('qtyInput');
+  const discEl=document.getElementById('discInput');
+  if(!sel.value){showToast('Please select a product!','error');return;}
+  if(!sizeEl.value){showToast('Please select a size!','error');return;}
+  const name=sel.value,size=sizeEl.value;
+  const qty=parseInt(qtyEl.value)||1;
+  if(qty<1){showToast('Enter valid quantity!','error');return;}
+
+  // STOCK CHECK — both warehouse and store
+  const avail=getAvailableQty(name,size);
+  const used=getCartQtyUsed(name,size);
+  const loc=currentUser==='warehouse'?'warehouse':'store';
+  if(avail<=0){showToast(`❌ "${name}" (${size}) is out of stock in ${loc}!`,'error');return;}
+  if(used+qty>avail){showToast(`❌ Only ${avail-used} more available in ${loc}!`,'error');return;}
+
+  const price=getPrice(name);
+  const disc=parseFloat(discEl.value)||0;
+  const total=price*qty*(1-disc/100);
+  const existing=items.find(i=>i.name===name&&i.size===size);
+  if(existing){existing.qty+=qty;existing.total=existing.price*existing.qty*(1-existing.disc/100);}
+  else items.push({name,size,price,qty,disc,total});
+
+  sel.value='';sizeEl.value='';qtyEl.value=1;discEl.value=0;
+  document.getElementById('stockHint').textContent='';
+  extraDiscountApplied=0;document.getElementById('extraDiscount').value=0;
+  renderTable();updateSummary();showToast('Product added!','success');
+}
+
+function removeItem(idx){
+  items.splice(idx,1);renderTable();updateSummary();
+}
+
+function renderTable(){
+  const tbody=document.getElementById('productTableBody');
+  document.getElementById('itemCount').textContent=items.length;
+  if(!items.length){tbody.innerHTML='<tr><td colspan="7" class="empty-cell">No products added yet.</td></tr>';return;}
+  tbody.innerHTML=items.map((it,i)=>{
+    const bc=getBarcode(it.name,it.size);
+    return`<tr>
+    <td><strong>${it.name}</strong>${bc?`<br><span class="barcode-badge">${bc}</span>`:''}</td>
+    <td>${it.size}</td><td>${fmt(it.price)}</td>
+    <td>${it.qty}</td><td>${it.disc>0?it.disc+'%':'—'}</td><td><strong>${fmt(it.total)}</strong></td>
+    <td><button class="btn-remove" onclick="removeItem(${i})">✕</button></td></tr>`;
+  }).join('');
+}
+
+function getSubtotal(){return items.reduce((s,it)=>s+it.price*it.qty,0);}
+function getTotalDiscount(){return items.reduce((s,it)=>s+it.price*it.qty*it.disc/100,0);}
+function updateSummary(){
+  const sub=getSubtotal(),disc=getTotalDiscount();
+  const grand=Math.max(0,sub-disc-extraDiscountApplied);
+  document.getElementById('subtotal').textContent=fmt(sub);
+  document.getElementById('totalDiscount').textContent=fmt(disc);
+  document.getElementById('grandTotal').textContent=fmt(grand);
+}
+// =================== EXTRA DISCOUNT ===================
+function applyExtraDiscount(){
+  extraDiscountApplied=parseFloat(document.getElementById('extraDiscount').value)||0;
+  updateSummary();
+  showToast('Extra discount of '+fmt(extraDiscountApplied)+' applied!','success');
+}
+
+function generateInvoice(){
+  if(!items.length){showToast('Add at least one product!','error');return;}
+  const custName=document.getElementById('customerName').value||'Walk-in Customer';
+  const phone=document.getElementById('customerPhone').value;
+  const invNum='INV-'+String(invoiceCounter).padStart(3,'0');
+  const sub=getSubtotal(),disc=getTotalDiscount(),grand=Math.max(0,sub-disc-extraDiscountApplied);
+  const pay=selectedPayment;
+  const invoiceDate=new Date().toISOString();
+
+  // Save invoice
+  const invoice={
+    id:invNum, customer:custName, phone, items:[...items.map(i=>({...i}))],
+    sub, disc, extraDiscount:extraDiscountApplied, grand, payment:pay, date:invoiceDate
+  };
+  savedInvoices.push(invoice);
+  invoiceCounter++;
+  document.getElementById('headerInvNum').textContent='INV-'+String(invoiceCounter).padStart(3,'0');
+
+  // Deduct from store stock if store user
+  if(currentUser==='store'){
+    for(const it of items){
+      const k=key(it.name,it.size);
+      storeStock[k]=(storeStock[k]||0)-it.qty;
+      if(storeStock[k]<0)storeStock[k]=0;
+    }
+  }
+
+  // Update badge
+  const badge=document.getElementById('invCountBadge');
+  badge.textContent=savedInvoices.length;badge.style.display='inline-block';
+
+  openInvoiceModal(invoice);
+  clearAll(true);
+}
+
+let _currentPrintInvoice=null;
+function printCurrentInvoice(){
+  if(!_currentPrintInvoice)return;
+  const inv=_currentPrintInvoice;
+  const pay=PAY_INFO[inv.payment];
+  const d=new Date(inv.date);
+  const dateStr=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
+    +' · '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
+  const rows=inv.items.map((it,i)=>`<tr>
+    <td>${i+1}</td><td>${it.name}</td><td>${it.size}</td><td>${it.qty}</td>
+    <td>${fmt(it.price)}</td><td>${it.disc>0?it.disc+'%':'—'}</td><td><strong>${fmt(it.total)}</strong></td>
+  </tr>`).join('');
+  const extraLine=inv.extraDiscount>0?`<div class="ptl"><span>Extra Discount</span><span>- ${fmt(inv.extraDiscount)}</span></div>`:'';
+  document.getElementById('printArea').innerHTML=`
+    <div class="ph">
+      <div class="pl">DD</div>
+      <div>
+        <span class="pb">Denim Dream Outlet</span>
+        <span class="ps">Your Premium Denim Store</span>
+      </div>
+      <div class="pn">${inv.id}<br>${dateStr}</div>
+    </div>
+    <div class="pc"><strong>Customer:</strong> ${inv.customer}${inv.phone?' &nbsp;|&nbsp; <strong>Phone:</strong> '+inv.phone:''}</div>
+    <div class="ppay">${pay.icon} &nbsp;Payment: <strong>${pay.label}</strong></div>
+    <table>
+      <thead><tr><th>#</th><th>Product</th><th>Size</th><th>Qty</th><th>Price</th><th>Disc</th><th>Total</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="pt">
+      <div class="ptl"><span>Subtotal</span><span>${fmt(inv.sub)}</span></div>
+      <div class="ptl"><span>Total Discount</span><span>- ${fmt(inv.disc)}</span></div>
+      ${extraLine}
+      <div class="pg"><span>Grand Total</span><span>${fmt(inv.grand)}</span></div>
+    </div>
+    <div class="pf">Thank you for shopping at Denim Dream Outlet! 🧡</div>`;
+  window.print();
+}
+function openInvoiceModal(inv){
+  _currentPrintInvoice=inv;
+  const invD=new Date(inv.date);
+  const invDateStr=invD.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' · '+invD.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
+  document.getElementById('modalInvNum').textContent=inv.id+' | '+invDateStr;
+  document.getElementById('modalCustomer').innerHTML=`<strong>Customer:</strong> ${inv.customer}`+(inv.phone?` &nbsp;|&nbsp; <strong>Phone:</strong> ${inv.phone}`:'');
+  document.getElementById('modalPayBadge').innerHTML=`${PAY_INFO[inv.payment].icon} &nbsp;Payment: <strong>${PAY_INFO[inv.payment].label}</strong>`;
+  document.getElementById('modalTableBody').innerHTML=inv.items.map((it,i)=>`<tr>
+    <td>${i+1}</td><td>${it.name}</td><td>${it.size}</td><td>${it.qty}</td>
+    <td>${fmt(it.price)}</td><td>${it.disc>0?it.disc+'%':'—'}</td><td><strong>${fmt(it.total)}</strong></td></tr>`).join('');
+  document.getElementById('modalSubtotal').textContent=fmt(inv.sub);
+  document.getElementById('modalDiscount').textContent='- '+fmt(inv.disc);
+  document.getElementById('modalGrand').textContent=fmt(inv.grand);
+  if(inv.extraDiscount>0){
+    document.getElementById('extraDiscLine').style.display='flex';
+    document.getElementById('modalExtraDisc').textContent='- '+fmt(inv.extraDiscount);
+  } else document.getElementById('extraDiscLine').style.display='none';
+  document.getElementById('invoiceModal').classList.add('open');
+}
+
+function clearAll(silent=false){
+  if(!silent&&!items.length){showToast('Nothing to clear!');return;}
+  if(!silent&&!confirm('Clear all items and reset the bill?'))return;
+  items=[];extraDiscountApplied=0;
+  document.getElementById('extraDiscount').value=0;
+  if(!silent){
+    document.getElementById('customerName').value='';
+    document.getElementById('customerPhone').value='';
+  }
+  document.getElementById('stockHint').textContent='';
+  renderTable();updateSummary();
+  if(!silent)showToast('Cleared!');
+}
+
+document.getElementById('invoiceModal').addEventListener('click',function(e){if(e.target===this)closeModal('invoiceModal');});
+
+// =================== SAVED INVOICES ===================
+function renderSavedInvoices(){
+  const container=document.getElementById('savedInvoicesContainer');
+  const search=(document.getElementById('invSearch').value||'').toLowerCase();
+  const payFilter=document.getElementById('invPayFilter').value;
+  let filtered=[...savedInvoices].reverse().filter(inv=>{
+    const matchSearch=!search||inv.id.toLowerCase().includes(search)||inv.customer.toLowerCase().includes(search)||(inv.phone&&inv.phone.includes(search));
+    const matchPay=!payFilter||inv.payment===payFilter;
+    return matchSearch&&matchPay;
+  });
+  if(!filtered.length){
+    container.innerHTML=`<div class="empty-state"><span class="empty-icon">🔍</span><p>${savedInvoices.length?'No invoices match your search.':'No invoices saved yet.'}</p></div>`;
+    return;
+  }
+  container.innerHTML=filtered.map(inv=>`
+    <div class="inv-card" onclick="openInvoiceModal(${JSON.stringify(inv).replace(/"/g,'&quot;')})">
+      <div class="inv-card-header">
+        <div>
+          <div class="inv-num-big">${inv.id}</div>
+          <div class="inv-card-meta">${inv.date}</div>
+        </div>
+        <span class="pay-chip">${PAY_INFO[inv.payment].icon} ${PAY_INFO[inv.payment].label}</span>
+        <div class="inv-card-amount">${fmt(inv.grand)}</div>
+        <button class="btn-view-inv" onclick="event.stopPropagation();openInvoiceModal(${JSON.stringify(inv).replace(/"/g,'&quot;')})">VIEW</button>
+      </div>
+      <div class="inv-card-body">
+        <div class="inv-card-stat">👤 <strong>${inv.customer}</strong>${inv.phone?' · '+inv.phone:''}</div>
+        <div class="inv-card-stat">📦 ${inv.items.length} item(s) · ${inv.items.reduce((s,i)=>s+i.qty,0)} pcs</div>
+        ${inv.disc>0?`<div class="inv-card-stat">🏷️ Discount: <strong>${fmt(inv.disc)}</strong></div>`:''}
+        ${inv.extraDiscount>0?`<div class="inv-card-stat">➕ Extra Disc: <strong>${fmt(inv.extraDiscount)}</strong></div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// =================== WAREHOUSE STOCK ===================
+function addWarehouseStock(){
+  const name=document.getElementById('whAddProduct').value;
+  const size=document.getElementById('whAddSize').value;
+  const qty=parseInt(document.getElementById('whAddQty').value)||0;
+  if(!name){showToast('Select a product!','error');return;}
+  if(!size){showToast('Select a size!','error');return;}
+  if(qty<1){showToast('Enter valid quantity!','error');return;}
+  const k=key(name,size);
+  warehouseStock[k]=(warehouseStock[k]||0)+qty;
+  document.getElementById('whAddProduct').value='';
+  document.getElementById('whAddSize').value='';
+  document.getElementById('whAddQty').value=1;
+  renderWarehouseStock();showToast(`✓ Added ${qty} × ${name} (${size}) to warehouse!`,'success');
+}
+function renderWarehouseStock(){
+  const tbody=document.getElementById('whStockBody');
+  const entries=Object.entries(warehouseStock).filter(([,q])=>q>0);
+  if(!entries.length){tbody.innerHTML='<tr><td colspan="4" class="empty-cell">No stock in warehouse yet.</td></tr>';return;}
+  tbody.innerHTML=entries.map(([k,qty])=>{
+    const[name,size]=k.split('|||');
+    const price=getPrice(name);
+    const cls=qty>10?'qty-ok':qty>3?'qty-low':'qty-zero';
+    return`<tr><td><strong>${name}</strong></td><td>${size}</td><td>${fmt(price)}</td>
+    <td style="text-align:right;padding-right:16px"><span class="${cls}">${qty} pcs</span></td></tr>`;
+  }).join('');
+}
+
+// =================== SEND TO STORE ===================
+function addToSendList(){
+  const name=document.getElementById('whSendProduct').value;
+  const size=document.getElementById('whSendSize').value;
+  const qty=parseInt(document.getElementById('whSendQty').value)||0;
+  if(!name){showToast('Select a product!','error');return;}
+  if(!size){showToast('Select a size!','error');return;}
+  if(qty<1){showToast('Enter valid quantity!','error');return;}
+  const k=key(name,size);
+  const avail=warehouseStock[k]||0;
+  const inCart=sendCart.find(s=>s.name===name&&s.size===size);
+  const cartQty=inCart?inCart.qty:0;
+  if(avail<cartQty+qty){showToast(`❌ Only ${avail-cartQty} more available in warehouse!`,'error');return;}
+  if(inCart)inCart.qty+=qty;
+  else sendCart.push({name,size,qty});
+  document.getElementById('whSendProduct').value='';
+  document.getElementById('whSendSize').value='';
+  document.getElementById('whSendQty').value=1;
+  renderSendCart();showToast(`Added ${qty} × ${name} (${size}) to dispatch list`,'success');
+}
+function removeSendItem(idx){sendCart.splice(idx,1);renderSendCart();}
+function renderSendCart(){
+  const el=document.getElementById('sendList');
+  if(!sendCart.length){el.innerHTML='';return;}
+  el.innerHTML=sendCart.map((s,i)=>`
+    <div class="send-item">
+      <div><div class="send-item-name">${s.name}</div><div class="send-item-size">Size: ${s.size}</div></div>
+      <div class="send-item-qty">${s.qty} pcs</div>
+      <button class="btn-remove" onclick="removeSendItem(${i})">✕</button>
+    </div>`).join('');
+}
+function dispatchToStore(){
+  if(!sendCart.length){showToast('Add items to dispatch list first!','error');return;}
+  for(const s of sendCart){
+    const k=key(s.name,s.size);
+    warehouseStock[k]=(warehouseStock[k]||0)-s.qty;
+    if(warehouseStock[k]<0)warehouseStock[k]=0;
+  }
+  const transfer={
+    id:'TRF-'+String(transferCounter).padStart(3,'0'),
+    items:[...sendCart],sentAt:new Date().toLocaleString('en-IN'),status:'pending'
+  };
+  pendingTransfers.push(transfer);
+  dispatchHistory.push({...transfer,items:[...transfer.items]});
+  transferCounter++;sendCart=[];
+  renderSendCart();renderWarehouseStock();renderDispatchHistory();updatePendingBadge();
+  showToast(`✓ ${transfer.id} dispatched to store!`,'success');
+}
+function renderDispatchHistory(){
+  const tbody=document.getElementById('dispatchHistoryBody');
+  if(!dispatchHistory.length){tbody.innerHTML='<tr><td colspan="4" class="empty-cell">No dispatches yet.</td></tr>';return;}
+  tbody.innerHTML=[...dispatchHistory].reverse().map(t=>`<tr>
+    <td><strong>${t.id}</strong></td>
+    <td>${t.items.length} type(s) · ${t.items.reduce((s,i)=>s+i.qty,0)} pcs</td>
+    <td>${t.sentAt}</td>
+    <td><span class="badge ${t.status==='pending'?'badge-pending':'badge-received'}">${t.status==='pending'?'⏳ Pending':'✅ Received'}</span></td>
+  </tr>`).join('');
+}
+
+// =================== STORE RECEIVE ===================
+function renderPendingTransfers(){
+  const el=document.getElementById('pendingTransfersContainer');
+  const pending=pendingTransfers.filter(t=>t.status==='pending');
+  if(!pending.length){el.innerHTML='<div style="text-align:center;color:#aab0c0;padding:22px;font-style:italic;font-size:14px">No pending stock transfers from warehouse.</div>';return;}
+  el.innerHTML=pending.map(t=>`
+    <div class="transfer-card">
+      <div class="transfer-card-header">
+        <span class="transfer-id">📦 ${t.id}</span>
+        <span class="badge badge-pending">⏳ Pending</span>
+        <span class="transfer-time">Dispatched: ${t.sentAt}</span>
+      </div>
+      <div class="transfer-card-body">
+        ${t.items.map(it=>`<div class="transfer-item-row">
+          <div><span class="transfer-item-name">${it.name}</span><span class="transfer-item-meta">· ${it.size}</span></div>
+          <span class="transfer-item-qty">${it.qty} pcs</span>
+        </div>`).join('')}
+      </div>
+      <div class="transfer-card-footer">
+        <button class="btn-receive" onclick="receiveTransfer('${t.id}')">✅ RECEIVE STOCK</button>
+      </div>
+    </div>`).join('');
+}
+function receiveTransfer(id){
+  const transfer=pendingTransfers.find(t=>t.id===id);
+  if(!transfer)return;
+  transfer.status='received';transfer.receivedAt=new Date().toLocaleString('en-IN');
+  for(const item of transfer.items){
+    const k=key(item.name,item.size);
+    storeStock[k]=(storeStock[k]||0)+item.qty;
+  }
+  const dh=dispatchHistory.find(t=>t.id===id);
+  if(dh)dh.status='received';
+  receiveHistory.push({...transfer,items:[...transfer.items]});
+  renderPendingTransfers();renderStoreStock();renderReceiveHistory();updatePendingBadge();
+  showToast(`✓ ${id} received! Store inventory updated.`,'success');
+}
+function renderStoreStock(){
+  const tbody=document.getElementById('storeStockBody');
+  const entries=Object.entries(storeStock).filter(([,q])=>q>0);
+  if(!entries.length){tbody.innerHTML='<tr><td colspan="4" class="empty-cell">No stock in store yet.</td></tr>';return;}
+  tbody.innerHTML=entries.map(([k,qty])=>{
+    const[name,size]=k.split('|||');
+    const price=getPrice(name);
+    const cls=qty>10?'qty-ok':qty>3?'qty-low':'qty-zero';
+    return`<tr><td><strong>${name}</strong></td><td>${size}</td><td>${fmt(price)}</td>
+    <td style="text-align:right;padding-right:16px"><span class="${cls}">${qty} pcs</span></td></tr>`;
+  }).join('');
+}
+function renderReceiveHistory(){
+  const tbody=document.getElementById('receiveHistoryBody');
+  if(!receiveHistory.length){tbody.innerHTML='<tr><td colspan="4" class="empty-cell">No received transfers yet.</td></tr>';return;}
+  tbody.innerHTML=[...receiveHistory].reverse().map(t=>`<tr>
+    <td><strong>${t.id}</strong></td>
+    <td>${t.items.length} type(s) · ${t.items.reduce((s,i)=>s+i.qty,0)} pcs</td>
+    <td>${t.receivedAt}</td>
+    <td><span class="badge badge-received">✅ Received</span></td>
+  </tr>`).join('');
+}
+</script>
+</body>
+</html>
